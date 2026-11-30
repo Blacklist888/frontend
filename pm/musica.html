@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0c29">
+  <!-- Necesario para que YouTube permita reproducir el video dentro de la página -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Compartir Música</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../images/logos.png" type="image/png" />
+  <link rel="stylesheet" href="../perfilcss/musica.css">
+</head>
+<body>
+
+  <div class="contenedor-academica">
+
+    <!-- Escritorio: géneros + estadísticas. ≤1100px: drawer solo con estadísticas -->
+    <aside class="facultades" id="menu-lateral" aria-label="Géneros y estadísticas">
+
+      <div class="bloque-generos">
+        <h2>Géneros</h2>
+        <div id="lista-generos" class="lista-generos"></div>
+      </div>
+
+      <div class="separador"></div>
+
+      <div class="stats-cab">
+        <h3>Estadísticas</h3>
+        <button type="button" id="btn-cerrar-menu" class="btn-icono btn-cerrar-menu" aria-label="Cerrar menú">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="mis-musicas"></div>
+    </aside>
+
+    <main class="contenido">
+
+      <div class="contenido-top">
+        <header class="cabecera">
+          <div class="cabecera-izq">
+            <h1>Música Compartida</h1>
+            <p class="subtitulo" id="subtitulo">Todas las canciones</p>
+          </div>
+
+          <div class="acciones">
+            <a id="btn-volver" class="boton-volver" href="../perfil.html" aria-label="Volver al perfil">
+              <i data-icon="arrow-left"></i><span class="txt-volver">Volver</span>
+            </a>
+            <button type="button" id="btn-menu" class="btn-menu" aria-label="Ver mis estadísticas" aria-controls="menu-lateral" aria-expanded="false">
+              <i data-icon="chart"></i><span>Estadísticas</span>
+            </button>
+            <button type="button" id="btn-abrir-formulario" class="boton-compartir">
+              <i data-icon="music"></i><span>Compartir nuevo</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ≤1100px: géneros como chips con scroll horizontal -->
+        <nav id="chips-generos" class="chips-generos" aria-label="Géneros"></nav>
+      </div>
+
+      <div class="panel-doble">
+
+        <!-- IZQUIERDA: canciones una debajo de otra -->
+        <section class="col-canciones" aria-label="Canciones">
+          <div class="barra-herramientas">
+            <div class="buscador">
+              <i data-icon="search" data-size="18"></i>
+              <input type="search" id="buscador" class="campo-busqueda" placeholder="Buscar por título, usuario o género" aria-label="Buscar canciones" autocomplete="off" enterkeyhint="search">
+            </div>
+            <select id="orden" class="campo-orden" aria-label="Ordenar canciones">
+              <option value="recientes">Más recientes</option>
+              <option value="likes">Más likes</option>
+              <option value="comentadas">Más comentadas</option>
+            </select>
+          </div>
+
+          <div id="sin-resultados" class="estado-vacio" hidden>
+            <div class="estado-icono"><i data-icon="search" data-size="32"></i></div>
+            <h3>Sin resultados</h3>
+            <p>Prueba con otra búsqueda.</p>
+          </div>
+
+          <div id="musica-lista" class="musica-lista" aria-live="polite"></div>
+        </section>
+
+        <!-- DERECHA: comentarios de la canción seleccionada + caja para escribir -->
+        <aside id="panel-comentarios" class="panel-comentarios sin-seleccion" aria-label="Comentarios">
+          <div class="pc-header">
+            <button type="button" id="pc-cerrar" class="btn-icono pc-atras" aria-label="Volver a las canciones">
+              <i data-icon="arrow-left" data-size="22"></i>
+            </button>
+            <div class="pc-titulo">
+              <h2 id="pc-titulo">Comentarios</h2>
+              <small id="pc-sub"></small>
+            </div>
+          </div>
+
+          <div id="pc-lista" class="pc-lista" role="log" aria-live="polite"></div>
+
+          <div class="pc-compositor">
+            <div class="pc-input-wrap">
+              <textarea id="pc-input" rows="1" maxlength="500" placeholder="Escribe tu comentario..." aria-label="Escribe tu comentario" enterkeyhint="send" disabled></textarea>
+              <button type="button" id="pc-enviar" aria-label="Enviar comentario" disabled>
+                <i data-icon="send" data-size="20"></i>
+              </button>
+            </div>
+            <small class="pc-contador" id="pc-contador">0/500</small>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- MODAL NUEVA CANCIÓN (a nivel body para que cubra toda la pantalla) -->
+  <div id="modal-musica" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-musica">
+    <div class="modal-contenido">
+      <button type="button" id="cerrar-modal-musica" aria-label="Cerrar"><i data-icon="x"></i></button>
+      <h2 id="titulo-modal-musica">Compartir nueva canción</h2>
+
+      <label class="etiqueta-campo" for="enlace">Enlace de YouTube o Spotify</label>
+      <input type="url" id="enlace" class="campo" placeholder="https://..." autocomplete="off" inputmode="url">
+      <div id="preview-enlace" class="preview-enlace" hidden></div>
+
+      <label class="etiqueta-campo" for="titulo">Título <span class="contador" id="cont-titulo">0/100</span></label>
+      <input type="text" id="titulo" class="campo" placeholder="Nombre de la canción" maxlength="100" autocomplete="off">
+
+      <label class="etiqueta-campo" for="descripcion">Descripción (opcional) <span class="contador" id="cont-desc">0/300</span></label>
+      <textarea id="descripcion" class="campo" placeholder="¿Por qué la recomiendas?" maxlength="300"></textarea>
+
+      <label class="etiqueta-campo" for="genero-select">Género</label>
+      <select id="genero-select" class="campo">
+        <option value="" disabled selected>Selecciona un género</option>
+        <option value="Rock">Rock</option>
+        <option value="Pop">Pop</option>
+        <option value="Trance">Trance</option>
+        <option value="Reggaeton">Reggaetón</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <p class="error-form" id="error-crear" role="alert"></p>
+      <button type="button" id="crear-musica">Compartir</button>
+    </div>
+  </div>
+
+  <script type="module" src="../perfiljs/musica.js"></script>
+</body>
+</html>

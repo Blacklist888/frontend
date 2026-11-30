@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentoría Vallejiana</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../perfilcss/mentor.css" />
+  <link rel="icon" href="../images/logos.png" type="image/png" />
+</head>
+<body>
+  <!-- Header Principal -->
+  <header class="header-principal">
+    <div class="header-content">
+      <button id="btn-volver" class="btn-volver">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="header-logo">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Mentoría Vallejiana</h1>
+      </div>
+      <div class="header-spacer"></div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <div class="container-principal">
+    
+    <!-- Sidebar Izquierda (Estadísticas) -->
+    <aside class="sidebar-izquierda">
+      <div class="stats-card">
+        <h3><i class="fas fa-chart-bar"></i> Estadísticas</h3>
+        
+        <div class="stat-item">
+          <div class="stat-icon" style="background: #003d82;">
+            <i class="fas fa-question-circle"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="total-preguntas">0</span>
+            <span class="stat-label">Preguntas</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon" style="background: #c8102e;">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="total-respuestas">0</span>
+            <span class="stat-label">Respuestas</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon" style="background: #1e56a0;">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="usuarios-activos">0</span>
+            <span class="stat-label">Usuarios Activos</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Central -->
+    <main class="contenido-central">
+      
+      <!-- Botón Publicar (Abre Modal) -->
+      <div class="publicar-trigger">
+        <div class="publicar-card" id="btn-abrir-modal">
+          <i class="fas fa-edit"></i>
+          <span>¿Tienes una pregunta o tema para compartir?</span>
+        </div>
+      </div>
+
+      <!-- Barra de Búsqueda -->
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="buscar" placeholder="Buscar preguntas o temas...">
+      </div>
+
+      <!-- Feed de Mentorías -->
+      <div id="mentorias">
+        <div class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Cargando mentorías...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sidebar Derecha (Sugerencias/Info) -->
+    <aside class="sidebar-derecha">
+      <div class="info-card">
+        <h3><i class="fas fa-lightbulb"></i> Consejos</h3>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Sé claro y específico en tus preguntas</li>
+          <li><i class="fas fa-check-circle"></i> Revisa si tu duda ya fue respondida</li>
+          <li><i class="fas fa-check-circle"></i> Respeta las opiniones de otros</li>
+          <li><i class="fas fa-check-circle"></i> Agradece las respuestas útiles</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3><i class="fas fa-fire"></i> Temas Populares</h3>
+        <div class="tags-container">
+          <span class="tag">Matemática</span>
+          <span class="tag">Programación</span>
+          <span class="tag">Derecho</span>
+          <span class="tag">Contabilidad</span>
+          <span class="tag">Inglés</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Publicar -->
+  <div id="modal-publicar" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-edit"></i> Crear Publicación</h2>
+        <button class="btn-cerrar-modal" id="btn-cerrar-modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <input type="text" id="titulo" placeholder="Título de tu consulta o del curso" class="input-modal" />
+        <textarea id="descripcion" placeholder="Describe tu duda o tema con detalle" class="textarea-modal" rows="5"></textarea>
+        
+        <div id="preview-pre" class="preview-container"></div>
+        
+        <input type="file" id="foto-pre" accept="image/*" style="display: none;">
+        
+        <div class="modal-actions">
+          <button type="button" id="btn-adjuntar-foto" class="btn-adjuntar-modal">
+            <i class="fas fa-image"></i> Añadir Imagen
+          </button>
+          <button id="btn-publicar" class="btn-publicar-modal">
+            <i class="fas fa-paper-plane"></i> Publicar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../perfiljs/mentor.js"></script>
+</body>
+</html>

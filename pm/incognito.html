@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Confesionario Incógnito - UCV</title>
+    <link rel="stylesheet" href="../perfilcss/incognito.css">
+    <link rel="icon" href="../images/logos.png" type="image/png" />
+</head>
+<body>
+
+    <!-- Sprite de iconos (se reutilizan con <use>) -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-3 3 0-3-1-6-4-9 0 4-4 6-4 12 0 4 3 8 7 8z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../perfil.html" class="btn-volver" aria-label="Volver al perfil">
+                <svg class="ico"><use href="#i-back"></use></svg>
+            </a>
+
+            <div class="header-title">
+                <svg class="ico ico-fill header-logo"><use href="#i-user"></use></svg>
+                <div>
+                    <h1>Confesionario Incógnito</h1>
+                    <small>Un espacio anónimo para llos vallejianos</small>
+                </div>
+            </div>
+
+            <div class="header-badge">
+                <svg class="ico"><use href="#i-eye-off"></use></svg>
+                Nadie ve tu nombre
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <!-- Columna izquierda -->
+        <aside class="col-izq">
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-shield"></use></svg> Sobre este espacio</h2>
+                <p>Cuenta lo que quieras sin que se sepa quién eres. Tu nombre no aparece en ninguna confesión y todas se ocultan a las 24 horas.</p>
+            </section>
+
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-lock"></use></svg> Reglas de convivencia</h2>
+                <ul class="reglas">
+                    <li><svg class="ico"><use href="#i-check"></use></svg> Respeta a las personas, evita insultos, acoso ni nombres propios.</li>
+                    <li><svg class="ico"><use href="#i-check"></use></svg> No compartas datos personales de nadie (teléfonos, cuentas, fotos).</li>
+                    <li><svg class="ico"><use href="#i-check"></use></svg> Nada de amenazas ni contenido que ponga a alguien en riesgo.</li>
+                    <li><svg class="ico"><use href="#i-check"></use></svg> Si estás pasando un mal momento, usa este espacio
+                        para el desahogo, pero igual se recomienda buscar apoyo en alguien de confianza o en bienestar universitario.</li>
+                </ul>
+            </section>
+        </aside>
+
+        <!-- Columna central -->
+        <section class="col-centro">
+            <div class="feed-card">
+
+                <!-- Composer -->
+                <div class="composer-card">
+                    <div class="composer-header">
+                        <div class="avatar">
+                            <svg class="ico ico-fill"><use href="#i-user"></use></svg>
+                        </div>
+                        <div class="composer-input">
+                            <textarea id="contenido" maxlength="280" rows="3" placeholder="Comparte algo anónimamente..."></textarea>
+                            <div class="ideas" aria-label="Ideas para empezar">
+                                <button type="button" class="chip-idea" data-texto="Confieso que ">Confieso que…</button>
+                                <button type="button" class="chip-idea" data-texto="Nunca le conté a nadie que ">Nunca le conté a nadie…</button>
+                                <button type="button" class="chip-idea" data-texto="Algo que nadie sabe de mí: ">Algo que nadie sabe</button>
+                                <button type="button" class="chip-idea" data-texto="Necesito un consejo sobre ">Necesito un consejo</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="composer-footer">
+                        <div class="contador" id="contador">
+                            <svg class="anillo" viewBox="0 0 28 28" aria-hidden="true">
+                                <circle class="anillo-fondo" cx="14" cy="14" r="11"></circle>
+                                <circle class="anillo-valor" id="anilloValor" cx="14" cy="14" r="11"></circle>
+                            </svg>
+                            <span class="char-counter" id="charCounter">0 / 280</span>
+                        </div>
+                        <button id="btn-publicar" disabled>
+                            <svg class="ico"><use href="#i-send"></use></svg>
+                            <span>Publicar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pestañas -->
+                <div class="tabs" role="tablist">
+                    <button class="tab" role="tab" aria-selected="true" data-orden="recientes">
+                        <svg class="ico"><use href="#i-clock"></use></svg> Recientes
+                    </button>
+                    <button class="tab" role="tab" aria-selected="false" data-orden="populares">
+                        <svg class="ico"><use href="#i-flame"></use></svg> Más comentadas
+                    </button>
+                </div>
+
+                <!-- Lista de confesiones -->
+                <div id="lista-incognito"></div>
+            </div>
+        </section>
+
+        <!-- Columna derecha -->
+        <aside class="col-der">
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-pulse"></use></svg> Actividad de hoy</h2>
+                <div class="stats-grid">
+                    <div class="stat"><strong id="stat-confesiones">0</strong><span>Confesiones</span></div>
+                    <div class="stat"><strong id="stat-respuestas">0</strong><span>Respuestas</span></div>
+                    <div class="stat"><strong id="stat-expira">—</strong><span>Próxima en irse</span></div>
+                </div>
+            </section>
+
+                        <section class="card">
+                <h2><svg class="ico"><use href="#i-info"></use></svg> Cómo funciona</h2>
+                <p>Escribe tu confesión y publícala. Cualquiera puede responderte de forma anónima. A las 24 horas deja de mostrarse.</p>
+            </section>
+
+            <!-- Mascota (solo en horizontal) -->
+            <img class="mascota-anonimo" src="../images/bondlyanonimo.png" alt="" aria-hidden="true" decoding="async">
+        </aside>
+
+    </main>
+
+
+    <script type="module" src="../perfiljs/incognito.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+  <title>Registro Bondly</title>
+  <link rel="stylesheet" href="css/register.css" />
+  <link rel="icon" href="images/logos.png" type="image/png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="page-container">
+    <img src="images/ucvlogo.png" alt="Logo Tinder UCV" class="logo" />
+    <div class="register-container">
+      <form id="register-form">
+        <h1>Registro Vallejiano</h1>
+        <p>Completa los siguientes campos para registrarte:</p>
+        <input type="text" id="name" name="name" placeholder="Nombre" required />
+        <input type="text" id="surname" name="surname" placeholder="Apellido" required />
+        <input value="@ucvvirtual.edu.pe" type="email" id="reg-email" name="reg-email" placeholder="Correo (@ucvvirtual.edu.pe)" required />
+        <input type="password" id="reg-password" name="reg-password" placeholder="Contraseña" required />
+        <input type="password" id="reg-password2" name="reg-password2" placeholder="Repite la contraseña" required />
+        <button type="submit">Crear cuenta</button>
+      </form>
+
+      <!-- Sección para ingresar el código -->
+      <div id="verification-section" style="display:none;">
+        <p>Se envió un código a tu correo. Ingrésalo para confirmar tu cuenta:</p>
+        <input type="text" id="codigo" placeholder="Código de verificación" />
+        <button id="verificar-btn">Verificar</button>
+      </div>
+
+      <p class="switch-form"><a href="login.html">¿Ya tienes cuenta? Inicia sesión</a></p>
+      <p>Solo estudiantes de la UCV</p>
+      <div id="message"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

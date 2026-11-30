@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi Perfil</title>
+  <link rel="stylesheet" href="css/perfil.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logos.png" type="image/png" />
+  <link rel="stylesheet" href="chatbot.css?v=2" />
+  <style>
+    /* Ocultar modal por defecto */
+    .modal {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor padre -->
+  <div class="contenedor-principal">
+
+    <!-- Contenedor perfil (izquierda) -->
+    <div class="contenedor-perfil">
+      <div class="perfil-contenido">
+        <div class="foto-stickers">
+          <label for="foto-input" style="margin:0;">
+            <div class="foto-perfil" id="foto-perfil" title="Haz clic para cambiar foto"></div>
+          </label>
+          <div class="stickers-gatos">
+            <img src="images/ucv.jpeg" id="gato-link1" class="sticker-gato" title="Trilce UCV">
+            <img src="images/black.jpeg" id="gato-link2" class="sticker-gato" title="Blackboard">
+            <img src="images/modify.png" id="gato-edit" class="sticker-gato" title="Modificar perfil">
+            <img src="images/log.png" id="gato-logout" class="sticker-gato" title="Cerrar sesión">
+          </div>
+        </div>
+        <input type="file" id="foto-input" accept="image/*" style="display: none;" />
+        <h2 style="text-align: center;">Mi Perfil</h2>
+        <div id="perfil-info">
+          <p><strong>Nombre:</strong> <span id="nombre"></span></p>
+          <p><strong>Edad:</strong> <span id="edad"></span></p>
+          <p><strong>Género:</strong> <span id="genero"></span></p>
+          <p><strong>Carrera:</strong> <span id="carrera"></span></p>
+          <p><strong>Sede:</strong> <span id="sede"></span></p>
+          <p><strong>Descripción:</strong> <span id="descripcion"></span></p>
+          <p><strong>Interés:</strong> <span id="interes"></span></p>
+        </div>
+        <div class="perfil-actions">
+          <button id="verPerfilBtn">Ver perfil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú -->
+  <div class="rectangulos-menu">
+    <a href="pm/afinidad.html" class="rectangulo">
+      <img src="images/love.jpg" alt="Afinidad Real" class="rectangulo-img">
+      <span>Afinidad Real</span>
+    </a>
+    <a href="pm/academica.html" class="rectangulo">
+      <img src="images/academia.jpeg" alt="Conexión académica" class="rectangulo-img">
+      <span>Conexión académica</span>
+    </a>
+    <a href="pm/cafe.html" class="rectangulo">
+      <img src="images/images.jpeg" alt="Cafecito general" class="rectangulo-img">
+      <span>Cafecito general</span>
+    </a>
+    <a href="pm/actividad.html" class="rectangulo">
+      <img src="images/campusreg.jpeg" alt="Actividades vallejianas" class="rectangulo-img">
+      <span>Actividades vallejianas</span>
+    </a>
+    <a href="pm/musica.html" class="rectangulo">
+      <img src="images/music.jpg" alt="Gustos musicales" class="rectangulo-img">
+      <span>Gustos musicales</span>
+    </a>
+    <a href="pm/crece.html" class="rectangulo">
+      <img src="images/crece.jpeg" alt="Crece conmigo" class="rectangulo-img">
+      <span>Crece conmigo</span>
+    </a>
+    <a href="pm/hielo.html" class="rectangulo">
+      <img src="images/ice.jpeg" alt="Rompe el hielo" class="rectangulo-img">
+      <span>Rompe el hielo</span>
+    </a>
+    <a href="pm/mentor.html" class="rectangulo">
+      <img src="images/mentoria.jpg"  alt ="Mentoría" class="rectangulo-img">
+      <span>Mentoría</span>
+    </a>
+    <a href="pm/incognito.html" class="rectangulo">
+      <img src="images/anonimous.webp" alt="Espacio anónimo" class="rectangulo-img">
+      <span>Espacio anónimo</span>
+    </a>
+  </div>
+
+    <!-- Fondo -->
+    <div class="contenedor-fondo"></div>
+  </div>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/perfil.js"></script>
+
+  <!-- Modal de perfil -->
+<!-- Modal de perfil mejorado -->
+<div id="perfilModal" class="modal">
+  <div class="modal-content">
+    <span id="cerrarModal" class="cerrar">&times;</span>
+    
+    <div class="modal-body">
+      <!-- Sección izquierda - Fotos -->
+      <div class="modal-left">
+        <div class="photo-container">
+          <img id="modalFotoPerfil" src="" alt="Foto de perfil">
+          <button id="btnPrevFoto" class="nav-foto">&#10094;</button>
+          <button id="btnNextFoto" class="nav-foto">&#10095;</button>
+        </div>
+        
+        <!-- Indicador de fotos -->
+        <div class="photo-indicator" id="photoIndicator">
+          <!-- Los dots se generarán dinámicamente con JS -->
+        </div>
+        
+        <!-- Controles de subida -->
+        <div class="photo-controls">
+          <div class="upload-section">
+            <input type="file" id="inputFotoExtra" accept="image/*">
+            <button id="btnSubirFoto">📸 Añadir Foto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección derecha - Información -->
+      <div class="modal-right">
+        <h2 id="modalNombre"></h2>
+        
+        <div class="info-card">
+          <div class="info-item">
+            <span class="info-label">Edad:</span>
+            <span class="info-value" id="modalEdad"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Género:</span>
+            <span class="info-value" id="modalGenero"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Carrera:</span>
+            <span class="info-value" id="modalCarrera"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Sede:</span>
+            <span class="info-value" id="modalSede"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Interés:</span>
+            <span class="info-value" id="modalInteres"></span>
+          </div>
+        </div>
+        
+        <div class="descripcion-card">
+          <h4>Descripción Personal</h4>
+          <p class="descripcion-text" id="modalDescripcion"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chatbot (ChaskiBot): el widget se genera desde chatbot.js -->
+<script src="chatbot.js?v=2" defer></script>
+
+</body>
+</html>

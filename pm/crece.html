@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crece Conmigo - UCV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../perfilcss/crece.css">
+  <link rel="icon" href="../images/logos.png" type="image/png" />
+</head>
+<body>
+  
+  <!-- SIDEBAR IZQUIERDO (Desktop) -->
+  <aside class="sidebar-izquierdo">
+    <div class="sidebar-contenido">
+      <div class="logo-sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 21c.5 -4.5 2.5 -8 7 -10" />
+          <path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z" />
+        </svg>
+        <span>Crece Conmigo</span>
+      </div>
+
+      <nav class="menu-navegacion">
+        <button onclick="window.CreceApp.mostrarTodo()" class="menu-item activo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+            <path d="M3.6 9h16.8" />
+            <path d="M3.6 15h16.8" />
+            <path d="M11.5 3a17 17 0 0 0 0 18" />
+            <path d="M12.5 3a17 17 0 0 1 0 18" />
+          </svg>
+          <span>Explorar</span>
+        </button>
+
+        <button onclick="window.CreceApp.mostrarMios()" class="menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+          </svg>
+          <span>Mis publicaciones</span>
+        </button>
+
+        <button onclick="window.location.href='../perfil.html'" class="menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12l14 0" />
+            <path d="M5 12l6 6" />
+            <path d="M5 12l6 -6" />
+          </svg>
+          <span>Volver al perfil</span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL (Centro) -->
+  <main class="contenido-principal">
+    <header class="header-principal">
+      <h1>Crece Conmigo</h1>
+      <button id="btn-abrir-formulario" class="btn-publicar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5l0 14" />
+          <path d="M5 12l14 0" />
+        </svg>
+        <span class="btn-text">Nueva reflexión</span>
+      </button>
+    </header>
+
+    <section id="lista-entradas" class="feed">
+      <div class="mensaje-carga">
+        <p>Usa los filtros para cargar reflexiones...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- SIDEBAR DERECHO (Desktop) -->
+  <aside class="sidebar-derecho">
+    <div class="widget">
+      <h3>Sobre Crece Conmigo</h3>
+      <p>Comparte tu experiencia de crecimiento personal y profesional con la comunidad UCV.</p>
+    </div>
+
+    <div class="widget">
+      <h3>¿Qué publicar?</h3>
+      <ul class="lista-sugerencias">
+        <li>✨ Logros académicos</li>
+        <li>🎯 Metas alcanzadas</li>
+        <li>💡 Aprendizajes valiosos</li>
+        <li>🌱 Reflexiones personales</li>
+      </ul>
+    </div>
+
+    <div class="widget ucv-info">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+        <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
+      </svg>
+      <p>Universidad César Vallejo</p>
+    </div>
+  </aside>
+
+  <!-- MODAL CREAR PUBLICACIÓN -->
+  <div id="modal-crece" class="modal">
+    <div class="modal-contenido">
+      <div class="modal-header">
+        <h2>Nueva reflexión</h2>
+        <button id="cerrar-modal-crece" class="btn-cerrar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6l-12 12" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="text" id="titulo" placeholder="Título de tu reflexión" class="input-titulo">
+        <textarea id="contenido" placeholder="¿Qué quieres compartir hoy?" class="textarea-contenido"></textarea>
+        
+        <div id="preview-imagen" class="preview-imagen"></div>
+      </div>
+
+      <div class="modal-footer">
+        <input type="file" id="imagen" accept="image/*" class="input-file">
+        <label for="imagen" class="btn-añadir-imagen">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 8h.01" />
+            <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z" />
+            <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+            <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+          </svg>
+          Añadir imagen
+        </label>
+        <button id="publicar" class="btn-publicar-modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 14l11 -11" />
+            <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" />
+          </svg>
+          Publicar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COMENTARIOS -->
+  <div id="modal-comentarios" class="modal">
+    <div class="modal-contenido modal-comentarios">
+      <div class="modal-header">
+        <h2>Comentarios</h2>
+        <button id="cerrar-modal-comentarios" class="btn-cerrar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6l-12 12" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="lista-comentarios" class="lista-comentarios"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW IMAGEN -->
+  <div id="modal-preview" class="modal-preview">
+    <button class="cerrar-preview">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6l-12 12" />
+        <path d="M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="img-full" src="" alt="Vista completa">
+  </div>
+
+  <script type="module" src="../perfiljs/crece.js"></script>
+</body>
+</html>

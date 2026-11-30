@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Afinidad Real</title>
+  <link rel="stylesheet" href="../perfilcss/afinidad.css">
+  <link rel="icon" href="../images/logos.png" type="image/png" />
+</head>
+<body>
+  
+  <a href="../perfil.html" class="btn-volver" style="display: inline-flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M5 12l14 0" />
+      <path d="M5 12l6 6" />
+      <path d="M5 12l6 -6" />
+    </svg>
+    Volver
+  </a>
+  
+  <div class="botones-laterales">
+    
+    <button class="btn-lateral" id="btn-notificaciones" title="Notificaciones">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+        <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+        <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+      </svg>
+    </button>
+    
+    <button class="btn-lateral" id="btn-mensajes" title="Mensajes">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+        <path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1" />
+      </svg>
+    </button>
+    
+    <button class="btn-lateral" id="btn-filtros" title="Filtros">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+        <path d="M21 21l-6 -6" />
+      </svg>
+    </button>
+
+  </div>
+
+  <div class="contenedor-lista">
+    <h1>Afinidad Real</h1>
+    <div class="contador-resultados" id="contador-resultados"></div>
+    <div id="lista-usuarios"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../perfiljs/afinidad.js"></script>
+  
+  <div id="modal-perfil" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <div id="contenido-modal">
+        </div>
+    </div>
+  </div>
+
+  <div id="modal-notificaciones" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2>📬 Solicitudes Recibidas</h2>
+      <div id="contenido-notificaciones">
+        <p>Cargando solicitudes...</p>
+      </div>
+    </div>
+  </div>
+
+<div id="modal-mensajes" class="modal">
+  <div class="modal-contenido modal-mensajes-wsp">
+    <span class="cerrar">&times;</span>
+
+    <div class="mensajes-layout">
+      <div class="mensajes-sidebar">
+        <div class="mensajes-sidebar-header">
+          <h2>Conversaciones</h2>
+        </div>
+        <div id="contenido-mensajes" class="mensajes-lista">
+          <p>Cargando conversaciones...</p>
+        </div>
+      </div>
+
+      <div class="mensajes-main">
+        <div id="chat-header" class="chat-header chat-header-wsp">
+          <div class="chat-header-placeholder">
+            <p>Selecciona una conversación para ver el chat.</p>
+          </div>
+        </div>
+
+        <div id="chat-mensajes" class="chat-mensajes-wsp"></div>
+
+        <div id="preview-foto-mensaje" class="preview-foto-mensaje"></div>
+
+        <div class="chat-input-area">
+          <input type="file" id="foto-mensaje-input" accept="image/*" style="display: none;">
+
+          <button type="button"
+                  class="btn-adjuntar-foto"
+                  onclick="document.getElementById('foto-mensaje-input').click()"
+                  title="Adjuntar imagen">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+              <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
+              <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+              <path d="M16.5 7.5v.01" />
+            </svg>
+          </button>
+
+          <input type="text" id="input-mensaje" class="input-mensaje" placeholder="Escribe un mensaje...">
+
+          <button type="button" onclick="window.BondlyApp.enviarMensaje()" class="btn-accion btn-solicitar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-filtros" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2>🔍 Filtrar Perfiles</h2>
+      
+      <div class="panel-filtros">
+        <div class="filtros-grid">
+          <div class="filtro-item">
+            <label>Género:</label>
+            <select id="filtro-genero">
+              <option value="">Todos</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label>Edad:</label>
+            <div class="edad-rango">
+              <input type="number" id="filtro-edad-min" placeholder="Min" min="17" max="35" value="17">
+              <span>-</span>
+              <input type="number" id="filtro-edad-max" placeholder="Max" min="17" max="35" value="35">
+            </div>
+          </div>
+
+          <div class="filtro-item">
+            <label>Carrera:</label>
+            <select id="filtro-carrera">
+              <option value="">Todas</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label>Sede:</label>
+            <select id="filtro-sede">
+              <option value="">Todas</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label>Interés:</label>
+            <select id="filtro-interes">
+              <option value="">Todos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="botones-filtro">
+          <button class="btn-filtro btn-aplicar" id="btn-aplicar-filtros">Aplicar Filtros</button>
+          <button class="btn-filtro btn-limpiar" id="btn-limpiar-filtros">Limpiar Filtros</button>
+        </div>
+
+        <div class="filtros-activos" id="filtros-activos"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-chat" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <div id="chat-header-legacy" class="chat-header">
+        </div>
+      <div id="chat-mensajes-legacy" style="height: 300px; overflow-y: auto; margin: 15px 0;"></div>
+      <div id="preview-foto-mensaje-legacy" style="margin: 10px 0;"></div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="file" id="foto-mensaje-input-legacy" accept="image/*" style="display: none;">
+        <button onclick="document.getElementById('foto-mensaje-input-legacy').click()"
+                style="background: #6c757d; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-size: 20px; min-width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"
+                title="Adjuntar imagen">
+          📷
+        </button>
+        <input type="text" id="input-mensaje-legacy" class="input-mensaje" placeholder="Escribe un mensaje..." style="flex: 1;">
+        <button onclick="window.BondlyApp.enviarMensaje()" class="btn-accion btn-solicitar">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalPerfil" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2 id="nombrePerfil"></h2>
+      <p id="bioPerfil"></p>
+      <p id="edadPerfil"></p>
+      <p id="generoPerfil"></p>
+      <p id="carreraPerfil"></p>
+      <p id="sedePerfil"></p>
+      <p id="interesPerfil"></p>
+      <div id="fotoPerfilModal"></div>
+    </div>
+  </div>
+</body>
+</html>

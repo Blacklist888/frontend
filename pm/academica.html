@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0c29">
+  <title>Conexión Académica</title>
+  <link rel="stylesheet" href="../perfilcss/academica.css">
+  <link rel="icon" href="../images/logos.png" type="image/png" />
+</head>
+<body>
+
+  <div class="contenedor-academica">
+
+    <!-- Escritorio: sidebar con facultades + mis grupos.
+         Móvil: drawer que solo muestra "Mis grupos" -->
+    <aside class="facultades" id="menu-lateral" aria-label="Facultades y mis grupos">
+
+      <div class="bloque-facultades">
+        <h2>Facultades</h2>
+        <div id="lista-facultades" class="lista-facultades"></div>
+      </div>
+
+      <div class="separador"></div>
+
+      <div class="bloque-mis-grupos">
+        <div class="mis-grupos-cab">
+          <h3>Mis Grupos</h3>
+          <button type="button" id="btn-cerrar-menu" class="btn-icono btn-cerrar-menu-movil" aria-label="Cerrar menú">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+
+        <div class="leyenda" aria-label="Leyenda de colores">
+          <span><i class="l-admin"></i>Admin (creaste el grupo)</span>
+          <span><i class="l-miembro"></i>Miembro</span>
+        </div>
+
+        <div id="mis-grupos" class="mis-grupos-scroll" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <div class="contenido-top">
+
+        <header class="cabecera">
+          <div class="cabecera-izq">
+            <h1>Grupos de Estudio</h1>
+            <p class="subtitulo" id="subtitulo">Selecciona una facultad</p>
+          </div>
+
+          <div class="acciones">
+            <a id="btn-volver" class="boton-volver" href="../perfil.html" aria-label="Volver al perfil">
+              <i data-icon="arrow-left"></i><span class="txt-volver">Volver al perfil</span>
+            </a>
+            <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir mis grupos" aria-controls="menu-lateral" aria-expanded="false">
+              <i data-icon="users"></i><span>Mis grupos</span>
+            </button>
+            <button type="button" id="btn-abrir-formulario" class="boton-crear-grupo">
+              <i data-icon="plus"></i><span>Crear grupo</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Solo móvil: facultades como chips con scroll horizontal -->
+        <nav id="chips-facultades" class="chips-facultades" aria-label="Facultades"></nav>
+
+        <!-- Buscador + filtros (aparecen al elegir una facultad) -->
+        <div id="barra-herramientas" class="barra-herramientas" hidden>
+          <div class="buscador">
+            <i data-icon="search" data-size="18"></i>
+            <input type="search" id="buscador" placeholder="Buscar por nombre, descripción o creador" aria-label="Buscar grupos" autocomplete="off" enterkeyhint="search">
+          </div>
+          <div class="filtro-seg" role="group" aria-label="Filtrar grupos">
+            <button type="button" class="activo" data-filtro="todos">Todos</button>
+            <button type="button" data-filtro="mios">Míos</button>
+            <button type="button" data-filtro="disponibles">Disponibles</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="grupos-lista" class="grupos-grid" aria-live="polite"></div>
+    </main>
+
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- MODAL CREAR GRUPO (fuera del contenedor para que no lo recorte) -->
+  <div id="modal-grupo" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-grupo">
+    <div class="modal-contenido">
+      <button type="button" class="cerrar" id="cerrar-modal-grupo" aria-label="Cerrar"><i data-icon="x"></i></button>
+      <h2 id="titulo-modal-grupo">Crear nuevo grupo</h2>
+
+      <label class="etiqueta-campo" for="titulo">Título <span class="contador" id="cont-titulo">0/80</span></label>
+      <input type="text" id="titulo" class="campo" placeholder="Ej: Cálculo II - Ciclo 3" maxlength="80" autocomplete="off">
+
+      <label class="etiqueta-campo" for="descripcion">Descripción (opcional) <span class="contador" id="cont-desc">0/300</span></label>
+      <textarea id="descripcion" class="campo" placeholder="¿De qué trata el grupo? Curso, ciclo, horario..." maxlength="300"></textarea>
+
+      <label class="etiqueta-campo" for="facultad-select">Facultad</label>
+      <select id="facultad-select" class="campo">
+        <option value="" disabled selected>Selecciona una facultad</option>
+      </select>
+
+      <p class="error-form" id="error-crear" role="alert"></p>
+      <button type="button" id="crear-grupo">Crear grupo</button>
+    </div>
+  </div>
+
+  <!-- MODAL CHAT -->
+  <div id="modal-chat" class="modal-chat" role="dialog" aria-modal="true" aria-labelledby="chat-titulo">
+    <div class="chat-contenido">
+
+      <div class="chat-header">
+        <button type="button" id="btn-atras-chat" class="btn-icono btn-atras-chat" aria-label="Volver a los grupos">
+          <i data-icon="arrow-left" data-size="22"></i>
+        </button>
+
+        <div class="chat-header-info">
+          <h3 id="chat-titulo">Chat del grupo</h3>
+          <small id="chat-miembros"></small>
+        </div>
+
+        <div class="chat-menu-wrap">
+          <button type="button" id="btn-chat-menu" class="btn-icono" aria-label="Opciones del grupo" aria-haspopup="true" aria-expanded="false">
+            <i data-icon="more" data-size="22"></i>
+          </button>
+          <div id="chat-menu" class="chat-menu" hidden>
+            <button type="button" id="chat-ver-info"><i data-icon="info" data-size="18"></i>Info del grupo</button>
+            <button type="button" id="chat-salir" class="peligro" hidden><i data-icon="logout" data-size="18"></i>Salir del grupo</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-cerrar-chat" class="btn-icono cerrar-chat" aria-label="Cerrar chat">
+          <i data-icon="x" data-size="22"></i>
+        </button>
+      </div>
+
+      <div id="chat-info" class="chat-info" hidden></div>
+
+      <div class="chat-cuerpo">
+        <div class="chat-mensajes" id="chat-mensajes" role="log" aria-live="polite"></div>
+        <button type="button" id="btn-ir-abajo" class="btn-ir-abajo" aria-label="Ir al último mensaje" hidden>
+          <i data-icon="chevron-down" data-size="24"></i>
+        </button>
+      </div>
+
+      <div id="preview-foto-grupo" class="preview-foto" hidden></div>
+
+      <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+          <input type="file" id="foto-grupo-input" accept="image/*">
+
+          <label for="foto-grupo-input" class="btn-adjuntar" aria-label="Adjuntar foto" title="Adjuntar foto">
+            <i data-icon="image" data-size="24"></i>
+          </label>
+
+          <textarea id="mensaje-input" placeholder="Escribe tu mensaje..." rows="1" aria-label="Mensaje" enterkeyhint="send"></textarea>
+
+          <button type="button" id="enviar-mensaje" aria-label="Enviar mensaje">
+            <i data-icon="send" data-size="20"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VISOR DE IMÁGENES -->
+  <div id="visor-imagen" class="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <img id="img-visor-full" src="" alt="Imagen ampliada del chat">
+    <button type="button" id="cerrar-visor" class="btn-icono" aria-label="Cerrar imagen"><i data-icon="x" data-size="24"></i></button>
+  </div>
+
+  <div id="toast-zona" class="toast-zona" aria-live="polite"></div>
+
+  <script type="module" src="../perfiljs/academica.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio</title>
+  <link rel="stylesheet" href="css/inicio.css" />
+  <link rel="icon" href="images/logos.png" type="image/png" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Contenedor izquierdo - Formulario -->
+    <div class="contenedor">
+      <h2>COMPLETA TU PERFIL</h2>
+      <form id="perfil-form">      
+        <!-- Nombre -->
+        <label>Nombre:
+          <input type="text" id="nombre" required>
+        </label>
+
+        <!-- Edad -->
+        <label>Edad:
+          <input type="number" id="edad" required>
+        </label>
+
+        <!-- Género -->
+        <label>Género:
+          <select id="genero" required>
+            <option value="" disabled selected>-- Selecciona --</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+
+        <!-- Carrera -->
+        <label>Carrera:
+          <select id="carrera" required>
+            <option value="" disabled selected>-- Selecciona --</option>
+            <option value="Administración y Gestión Pública">Administración y Gestión Pública</option>
+            <option value="Administración y Marketing">Administración y Marketing</option>
+            <option value="Administración y Negocios Internacionales">Administración y Negocios Internacionales</option>
+            <option value="Administración de Empresas">Administración de Empresas</option>
+            <option value="Administración en Turismo y Hotelería">Administración en Turismo y Hotelería</option>
+            <option value="Artes & Diseño Gráfico Empresarial">Artes & Diseño Gráfico Empresarial</option>
+            <option value="Arquitectura">Arquitectura</option>
+            <option value="Ciencias de la Comunicación">Ciencias de la Comunicación</option>
+            <option value="Ciencias del Deporte">Ciencias del Deporte</option>
+            <option value="Contabilidad">Contabilidad</option>
+            <option value="Derecho">Derecho</option>
+            <option value="Economía">Economía</option>
+            <option value="Educación Inicial">Educación Inicial</option>
+            <option value="Educación Primaria">Educación Primaria</option>
+            <option value="Enfermería">Enfermería</option>
+            <option value="Estomatología">Estomatología</option>
+            <option value="Ingeniería Agroindustrial">Ingeniería Agroindustrial</option>
+            <option value="Ingeniería Ambiental">Ingeniería Ambiental</option>
+            <option value="Ingeniería Civil">Ingeniería Civil</option>
+            <option value="Ingeniería de Ciencia de Datos">Ingeniería de Ciencia de Datos</option>
+            <option value="Ingeniería de Minas">Ingeniería de Minas</option>
+            <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
+            <option value="Ingeniería Empresarial">Ingeniería Empresarial</option>
+            <option value="Ingeniería en Ciberseguridad">Ingeniería en Ciberseguridad</option>
+            <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+            <option value="Ingeniería Mecánica Eléctrica">Ingeniería Mecánica Eléctrica</option>
+            <option value="Medicina">Medicina</option>
+            <option value="Nutrición">Nutrición</option>
+            <option value="Psicología">Psicología</option>
+            <option value="Traducción e Interpretación">Traducción e Interpretación</option>
+          </select>
+        </label>
+
+        <!-- Sede -->
+        <label>Sede:
+          <select id="sede" required>
+            <option value="" disabled selected>-- Selecciona --</option>
+            <option value="Lima Norte">Lima Norte</option>
+            <option value="Lima Este">Lima Este</option>
+            <option value="Callao">Callao</option>
+            <option value="SJL">San Juan de Lurigancho</option>
+            <option value="Ate">Ate</option>
+            <option value="Chepén">Chepén</option>
+            <option value="Trujillo">Trujillo</option>
+          </select>
+        </label>
+
+        <!-- Descripción -->
+        <label>Descripción:
+          <textarea id="descripcion"></textarea>
+        </label>
+
+        <!-- Interés social -->
+        <label>Interés social:
+          <select id="interes" required>
+            <option value="" disabled selected>-- Selecciona --</option>
+            <option value="Busco amistad">Busco amistad</option>
+            <option value="Busco relación">Busco relación</option>
+            <option value="Conocer personas">Conocer personas</option>
+            <option value="Networking universitario">Networking universitario</option>
+          </select>
+        </label>
+
+        <!-- Botón -->
+        <button type="submit">Guardar perfil</button>   
+      </form>
+    </div>
+
+    <!-- Contenedor derecho - Logo Bondly -->
+    <div class="logo-container">
+      <img src="images/logo bondly.png" alt="Logo Bondly" class="bondly-logo" />
+    </div>
+  </div>
+
+  <script type="module" src="js/inicio.js"></script>
+</body>
+</html>

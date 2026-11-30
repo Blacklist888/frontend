@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Rompe el Hielo - UCV</title>
+    <link rel="stylesheet" href="../perfilcss/hielo.css">
+    <link rel="icon" href="../images/logos.png" type="image/png" />
+</head>
+<body>
+
+    <!-- Sprite de iconos -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+        <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../perfil.html" class="btn-volver" aria-label="Volver al perfil">
+                <svg class="ico"><use href="#i-back"></use></svg>
+            </a>
+
+            <div class="header-title">
+                <span class="header-logo"><svg class="ico"><use href="#i-ice"></use></svg></span>
+                <div>
+                    <h1>Rompe el Hielo</h1>
+                    <small>Se el primero en romper barreras y deja que los demás respondan</small>
+                </div>
+            </div>
+
+            <div class="header-badge">
+                <svg class="ico"><use href="#i-clock"></use></svg>
+                Dura 24 horas
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <!-- Columna izquierda -->
+        <aside class="col-izq">
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-users"></use></svg> Sobre este espacio</h2>
+                <p>Un lugar para iniciar conversación con otros estudiantes. Lanza tu pregunta o tema y todos pueden responder mientras esté activo. Dejemos
+                    a un lado las barreras y conozcamos a otros vallejianos en un espacio hecho para ti.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-info"></use></svg> Cómo funciona</h2>
+                <ol class="pasos">
+                    <li><span>1</span> Si no hay nada activo, publica tu pregunta o tema.</li>
+                    <li><span>2</span> Solo puede haber una publicación activa a la vez.</li>
+                    <li><span>3</span> Responde, lee a los demás y el hielo se rompe solo.</li>
+                </ol>
+            </section>
+        </aside>
+
+        <!-- Columna central -->
+        <section class="col-centro">
+            <div class="feed-card">
+
+                <!-- Composer (oculto cuando hay publicación activa) -->
+                <div id="publicar" class="composer" hidden>
+                    <div class="composer-header">
+                        <img src="../images/anonimo.jpeg" class="avatar" id="composerAvatar" alt="Tu foto">
+                        <div class="composer-input">
+                            <textarea id="contenido" maxlength="300" rows="3" placeholder="¿Qué quieres compartir?"></textarea>
+                            <div class="ideas" aria-label="Ideas para empezar">
+                                <button type="button" class="chip-idea" data-texto="¿Cuál ha sido el curso más difícil de tu carrera y por qué?">Curso más difícil</button>
+                                <button type="button" class="chip-idea" data-texto="¿Cuál es tu mejor lugar para estudiar en el campus?">Mejor lugar para estudiar</button>
+                                <button type="button" class="chip-idea" data-texto="¿Qué canción no puede faltar en tu playlist de estudio?">Playlist de estudio</button>
+                                <button type="button" class="chip-idea" data-texto="¿Qué consejo le darías a alguien que recién empieza la universidad?">Consejo para novatos</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="composer-footer">
+                        <div class="contador" id="contador">
+                            <svg class="anillo" viewBox="0 0 28 28" aria-hidden="true">
+                                <circle class="anillo-fondo" cx="14" cy="14" r="11"></circle>
+                                <circle class="anillo-valor" id="anilloValor" cx="14" cy="14" r="11"></circle>
+                            </svg>
+                            <span class="char-counter" id="charCounter">0 / 300</span>
+                        </div>
+                        <button id="btnPublicar" class="btn-rojo" disabled>
+                            <svg class="ico"><use href="#i-send"></use></svg>
+                            <span>Publicar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Publicación activa / estados -->
+                <div id="publicacionActiva"></div>
+
+                <!-- Área de respuesta -->
+                <div id="responder" hidden></div>
+
+                <!-- Respuestas -->
+                <div id="respuestas"></div>
+            </div>
+        </section>
+
+        <!-- Columna derecha -->
+        <aside class="col-der">
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-clock"></use></svg> Estado</h2>
+                <div class="estado-fila">
+                    <span class="pill" id="estado-pill">Cargando</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat"><strong id="stat-tiempo">—</strong><span>Tiempo restante</span></div>
+                    <div class="stat"><strong id="stat-resp">0</strong><span>Respuestas</span></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><svg class="ico"><use href="#i-bulb"></use></svg> Para responder bien</h2>
+                <ul class="consejos">
+                    <li><svg class="ico"><use href="#i-check"></use></svg> Cuenta algo tuyo, no solo "sí" o "no", hazte conocer y enjoy.</li>
+                    <li><svg class="ico"><use href="#i-check"></use></svg> Respeta lo que opinen los demás.</li>
+                    <li><svg class="ico"><use href="#i-check"></use></svg> Nada de insultos ni datos personales de terceros.</li>
+                </ul>
+            </section>
+        </aside>
+
+    </main>
+
+    <script type="module" src="../perfiljs/hielo.js"></script>
+</body>
+</html>
